@@ -1,6 +1,6 @@
 Library contains the following concrete validator classes:
 
-## Input validators
+## Input (controller) validators
 
 ### Types
 
