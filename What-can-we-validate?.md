@@ -1,4 +1,7 @@
-Library contains the following concrete validator classes:
+# What can we validate?
+
+1. [Input (controller) validators](https://github.com/fhteam/laravel-validator/wiki/What-can-we-validate%3F#input-controller-validators)
+1. [Eloquent model validators](https://github.com/fhteam/laravel-validator/wiki/What-can-we-validate%3F#eloquent-model-validators)
 
 ## Input (controller) validators
 
