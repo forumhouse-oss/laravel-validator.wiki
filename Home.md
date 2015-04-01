@@ -17,3 +17,5 @@ Features:
    PHP native and Laravel's encrypted ones)
  - Two types of input validators: middleware (to be manually registered) and validate-when-resolved (just inject and 
  you are done)
+
+Note: please do not link to specific documentation pages anywhere since their title can be changed (thus effectively changing page URL).
