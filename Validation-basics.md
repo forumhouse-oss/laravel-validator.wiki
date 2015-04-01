@@ -1,3 +1,6 @@
+1. [Validation rules](https://github.com/fhteam/laravel-validator/wiki/Validation-basics#validation-rules)
+1. [Customizing validation process](https://github.com/fhteam/laravel-validator/wiki/Validation-basics#customizing-validation-process)
+
 # Validation basics
 
 ## Validation rules
