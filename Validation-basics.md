@@ -64,4 +64,7 @@ But you can change this behavior by declaring `protected $keyCase` field on your
 You may also assign a closure to this variable. This closure will be then called each time a key needs to be converted. Key value will be passed as an only parameter to the closure. You must return new key value from the closure.
 
 ## Tips
-For convenience declare your data as `@property-read type $myVar` and `@method type myVar(type $default)` on validator class. This way you will gey syntax auto complete in almost all IDE's by using simple `$this->validator->` construction.
+For convenience declare your data as 
+ - `@property-read type $myVar` and 
+ - `@method type myVar(type $default)` 
+on validator class. This way you will gey syntax auto complete in almost all IDE's by using simple `$this->validator->` construction.
