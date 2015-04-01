@@ -20,15 +20,20 @@ State rules, defined at the bottom of the `$rules` array overwrite those at the 
 Consider rules for the simple `Order` model:
 
 ```php
-$rules = [
-    '*' => [
-        'user_id' => 'numeric',
-    ],
-    'in_progress, closed' => [
-        'user_id' => 'required|numeric',
-        'data' => 'array'
-    ]
-];
+use FHTeam\LaravelValidator\Validator\Eloquent\EloquentModelValidator;
+
+class MyModelValidator extends EloquentModelValidator
+{
+    protected $rules = [
+        '*' => [
+            'user_id' => 'numeric',
+        ],
+        'in_progress, closed' => [
+            'user_id' => 'required|numeric',
+            'data' => 'array'
+        ]
+    ];
+}
 ```
 
 This effectively means, that `user_id` is numberic, but can be omitted unless the model is in the `in_progress` or `closed` states.
@@ -49,11 +54,14 @@ Right before rules are passed into the validator, validator's `preProcessRules()
 ## Getting validated data
 When validation passes successfully, you can read validated data from validator itself. Validator will allow you to read only data, for which validation rules were defined and only when validation has passed. This is useful to prevent accidental dirty or malicious data read.
 
-Each validated field is available as a property on validator. Validator also provides ArrayAccess for convenience. You may iterate it with `foreach` as well. If some field was not `require`'d, and was not given, requesting it via property will give you exception. But you may use `getItemOrDefault()` method on validator to ask for some reasonable default if field was not present in the input data. For convenience you may also use field's name as a method on validator and pass default value as the only parameter to it: `$this->validator->myValue($defaultOne)`.
+Each validated field is available as a property on validator. Validator also provides ArrayAccess for convenience. You may iterate it with `foreach` as well. If some field was not `require`'d by rule, and was not given, requesting it via property will give you exception. But you may use `getItemOrDefault()` method on validator to ask for some reasonable default if field was not present in the input data. For convenience you may also use field's name as a method on validator and pass default value as the only parameter to it: `$this->validator->myValue($defaultOne)`.
 
 ## Case normalizer
 By default all validated data keys are converted into camelCase (since they are going to be read mostly by using valiator properties and convenience methods). 
 
 But you can change this behavior by declaring `protected $keyCase` field on your validator. Check `ArrayDataStorage::KEY_CASE_XXX` constants for available key case normalizers. 
 
-You may also assign a closure to this variable. This closure will be then called each time a key needs to be converted. Key value will be passed as an only parameter to the closure. 
+You may also assign a closure to this variable. This closure will be then called each time a key needs to be converted. Key value will be passed as an only parameter to the closure. You must return new key value from the closure.
+
+## Tips
+For convenience declare your data as `@property-read type $myVar` and `@method type myVar(type $default)` on validator class. This way you will gey syntax auto complete in almost all IDE's by using simple `$this->validator->` construction.
